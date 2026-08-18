@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BirthLotto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">🎱</div>
+        <div>
+          <div class="brand-title">BirthLotto</div>
+          <div class="brand-sub">배포 가능한 Flask 기반 생년월일 로또 추천 웹앱</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn">다크모드</button>
+    </header>
+
+    <section class="hero card">
+      <div class="hero-copy">
+        <div class="pill">동행복권 회차 데이터 기반 · API 포함 · Render 배포 가능</div>
+        <h1>정식 웹앱 구조로 확장된<br>BirthLotto</h1>
+        <p>프론트는 단일 페이지로 동작하고, 백엔드는 Flask API로 최신 회차 요약과 추천 번호를 제공합니다. 결과는 5세트 생성되며, 고정번호·제외번호·스타일 옵션을 지원합니다.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="mini"><span>추천 세트</span><strong>5개</strong></div>
+        <div class="mini"><span>백엔드</span><strong>Flask</strong></div>
+        <div class="mini"><span>배포</span><strong>Gunicorn</strong></div>
+        <div class="mini"><span>호스팅</span><strong>Render</strong></div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="card panel">
+        <h2>추천 설정</h2>
+        <label class="label" for="birthDate">생년월일</label>
+        <input class="input" type="date" id="birthDate" value="1990-03-15">
+
+        <label class="label" for="styleType">추천 스타일</label>
+        <select class="input" id="styleType">
+          <option value="balanced">균형형</option>
+          <option value="birthday">생일반영형</option>
+          <option value="cool">최근회차회피형</option>
+          <option value="random">랜덤강화형</option>
+        </select>
+
+        <label class="label" for="fixedNumbers">고정번호</label>
+        <input class="input" id="fixedNumbers" placeholder="예: 7, 11">
+
+        <label class="label" for="excludedNumbers">제외번호</label>
+        <input class="input" id="excludedNumbers" placeholder="예: 3, 13, 44">
+
+        <label class="check"><input type="checkbox" id="avoidRecent" checked> 최근 5회 과열 번호 일부 회피</label>
+        <label class="check"><input type="checkbox" id="enforceBalance" checked> 홀짝과 구간 균형 적용</label>
+
+        <div class="toolbar">
+          <button class="btn primary" id="generateBtn">번호 생성</button>
+          <button class="btn" id="reloadSummaryBtn">요약 갱신</button>
+        </div>
+        <div class="hint">이 서비스는 재미용 추천입니다. 실제 당첨을 보장하지 않습니다.</div>
+      </aside>
+
+      <main>
+        <section class="card panel">
+          <div class="section-head">
+            <div>
+              <h2>추천 결과</h2>
+              <div class="meta" id="resultMeta">생년월일을 입력하고 번호를 생성하세요.</div>
+            </div>
+            <div class="meta" id="summaryMeta">데이터 로딩 중</div>
+          </div>
+          <div class="summary-grid" id="summaryGrid"></div>
+          <div class="sets" id="sets"></div>
+          <div class="toolbar">
+            <button class="btn" id="copyBtn">복사</button>
+            <button class="btn" id="rerollBtn">다시 추천</button>
+          </div>
+          <div class="notice" id="noticeBox">오락용 추천 서비스입니다.</div>
+        </section>
+
+        <section class="card panel section-gap">
+          <h2>최신 회차</h2>
+          <div class="meta" id="latestText">불러오는 중입니다.</div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>회차</th><th>추첨일</th><th>당첨번호</th><th>보너스</th></tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
